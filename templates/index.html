@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cricket Fan-Grid: Anti-Gravity Edition — A physics-based live cricket engagement platform">
+    <title>🌀 Cricket Fan-Grid: Anti-Gravity Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ═══ PARTICLE CANVAS BACKGROUND ═══ -->
+    <canvas id="particle-bg"></canvas>
+
+    <!-- ═══ TOP CONTROL BAR ═══ -->
+    <header id="control-bar" class="hidden">
+        <div class="control-left">
+            <div class="logo-group">
+                <span class="logo-icon">🌀</span>
+                <h1 class="logo-text">Fan-Grid</h1>
+                <span class="logo-badge">ANTI-GRAVITY</span>
+            </div>
+        </div>
+        <div class="control-center">
+            <div class="gravity-controls" id="gravity-controls">
+                <button class="grav-btn" data-mode="anti" title="Anti-Gravity">
+                    <span class="grav-icon">🔮</span> Anti-G
+                </button>
+                <button class="grav-btn active" data-mode="zero" title="Zero Gravity">
+                    <span class="grav-icon">🌀</span> Zero-G
+                </button>
+                <button class="grav-btn" data-mode="normal" title="Normal Gravity">
+                    <span class="grav-icon">⬇️</span> Gravity
+                </button>
+            </div>
+            <div class="mode-toggle">
+                <button class="mode-btn" id="chaos-toggle" title="Toggle Chaos Mode">
+                    <span>⚡</span> <span id="mode-label">Stability</span>
+                </button>
+            </div>
+        </div>
+        <div class="control-right">
+            <div class="user-info" id="user-info">
+                <div class="user-avatar" id="user-avatar"></div>
+                <span class="user-name" id="user-name"></span>
+            </div>
+            <button class="icon-btn" id="sound-toggle" title="Toggle Sound">🔊</button>
+            <button class="icon-btn" id="logout-btn" title="Logout">⏻</button>
+        </div>
+    </header>
+
+    <!-- ═══ AUTH SCREEN ═══ -->
+    <section id="auth-screen" class="screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo-anim">🏏</div>
+                <h1 class="auth-title">Cricket Fan-Grid</h1>
+                <p class="auth-subtitle">Anti-Gravity Edition</p>
+                <p class="auth-tagline">Enter the zero-gravity digital stadium</p>
+            </div>
+            <div class="auth-card glass-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" placeholder="you@fanzone.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-glow">
+                        <span>⚡</span> Enter the Grid
+                    </button>
+                    <p class="auth-error" id="login-error"></p>
+                </form>
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signup-username" placeholder="CricketFan99" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signup-email" placeholder="you@fanzone.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signup-password2" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-primary btn-glow">
+                        <span>🚀</span> Join the Grid
+                    </button>
+                    <p class="auth-error" id="signup-error"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ LOBBY SCREEN (FLOATING MATCH CARDS) ═══ -->
+    <section id="lobby-screen" class="screen hidden">
+        <div id="physics-container" class="physics-world">
+            <!-- Match cards injected here by JS as physics bodies -->
+        </div>
+        <div class="lobby-hint" id="lobby-hint">
+            <span>🖐️ Drag cards around • Click "Enter Fanzone" to join</span>
+        </div>
+    </section>
+
+    <!-- ═══ FANZONE SCREEN ═══ -->
+    <section id="fanzone-screen" class="screen hidden">
+        <div id="fanzone-container" class="physics-world">
+            <!-- Floating elements: chat bubbles, emoji reactions, polls, AI insights, room orbs -->
+        </div>
+
+        <!-- Cheer Meter -->
+        <div class="cheer-meter" id="cheer-meter">
+            <div class="cheer-label">🔥 CHEER METER</div>
+            <div class="cheer-bar-container">
+                <div class="cheer-bar" id="cheer-bar"></div>
+            </div>
+            <span class="cheer-value" id="cheer-value">0%</span>
+        </div>
+
+        <!-- Match Info Bar -->
+        <div class="match-info-bar glass-card" id="match-info-bar">
+            <button class="back-btn" id="back-to-lobby">← Lobby</button>
+            <div class="match-info-content" id="match-info-content"></div>
+        </div>
+
+        <!-- Room Panel -->
+        <div class="room-panel glass-card" id="room-panel">
+            <h3>🏟️ Rooms</h3>
+            <div class="room-list" id="room-list"></div>
+            <button class="btn-small btn-glow" id="create-room-btn">+ Create Room</button>
+            <div class="invite-join">
+                <input type="text" id="invite-code-input" placeholder="Invite Code" maxlength="8">
+                <button class="btn-small" id="join-invite-btn">Join</button>
+            </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel glass-card" id="chat-panel">
+            <div class="chat-header">
+                <h3>💬 Chat</h3>
+                <span class="room-name-display" id="room-name-display"></span>
+                <span id="connection-status" style="font-size: 10px; color: var(--neon-cyan); margin-left: auto; text-transform: uppercase;">⚪ Syncing</span>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." maxlength="500" autocomplete="off">
+                <button class="btn-send" id="send-msg-btn">▶</button>
+            </div>
+        </div>
+
+        <!-- Emoji Bar -->
+        <div class="emoji-bar" id="emoji-bar">
+            <button class="emoji-btn" data-emoji="🏏">🏏</button>
+            <button class="emoji-btn" data-emoji="🔥">🔥</button>
+            <button class="emoji-btn" data-emoji="💥">💥</button>
+            <button class="emoji-btn" data-emoji="⚡">⚡</button>
+            <button class="emoji-btn" data-emoji="🎯">🎯</button>
+            <button class="emoji-btn" data-emoji="👏">👏</button>
+            <button class="emoji-btn" data-emoji="😱">😱</button>
+            <button class="emoji-btn" data-emoji="🏆">🏆</button>
+            <button class="emoji-btn" data-emoji="🎉">🎉</button>
+            <button class="emoji-btn cheer-btn" id="cheer-btn">📣 CHEER!</button>
+        </div>
+
+        <!-- Match Event Buttons (Chaos Triggers) -->
+        <div class="event-triggers" id="event-triggers">
+            <button class="event-btn six-btn" data-event="six">SIX! 💥</button>
+            <button class="event-btn four-btn" data-event="four">FOUR! 🏏</button>
+            <button class="event-btn wicket-btn" data-event="wicket">WICKET! ⚡</button>
+            <button class="event-btn catch-btn" data-event="catch">CATCH! 🤲</button>
+        </div>
+
+        <!-- AI Coach Button -->
+        <button class="ai-coach-btn btn-glow" id="ai-coach-btn">
+            <span>🧠</span> AI Coach
+        </button>
+    </section>
+
+    <!-- ═══ MODALS ═══ -->
+    <!-- Create Room Modal -->
+    <div class="modal-overlay hidden" id="create-room-modal">
+        <div class="modal glass-card">
+            <h2>🏟️ Create Room</h2>
+            <form id="create-room-form">
+                <div class="form-group">
+                    <label>Room Name</label>
+                    <input type="text" id="room-name-input" placeholder="My Fan Den" required>
+                </div>
+                <div class="form-group-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="room-private-check">
+                        <span>🔒 Private Room</span>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-room-btn">Cancel</button>
+                    <button type="submit" class="btn-primary btn-glow">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Poll Modal -->
+    <div class="modal-overlay hidden" id="create-poll-modal">
+        <div class="modal glass-card">
+            <h2>📊 Create Poll</h2>
+            <form id="create-poll-form">
+                <div class="form-group">
+                    <label>Question</label>
+                    <input type="text" id="poll-question-input" placeholder="Who will win?" required>
+                </div>
+                <div class="form-group">
+                    <label>Options (one per line)</label>
+                    <textarea id="poll-options-input" rows="4" placeholder="Team A&#10;Team B&#10;Draw" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-poll-btn">Cancel</button>
+                    <button type="submit" class="btn-primary btn-glow">Create Poll</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══ NOTIFICATION TOAST ═══ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ═══ SCRIPTS ═══ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+    <script src="/static/js/physics-engine.js"></script>
+    <script src="/static/js/sound-fx.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/fanzone.js"></script>
+</body>
+</html>
