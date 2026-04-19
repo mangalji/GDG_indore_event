@@ -7,7 +7,7 @@ User = get_user_model()
 
 
 class UserSerializer(serializers.ModelSerializer):
-    """Serializer for user profile data."""
+    #Serializer for user profile data
     class Meta:
         model = User
         fields = ['id', 'username', 'email', 'avatar_color', 'fan_score', 'favorite_team', 'created_at']
@@ -15,7 +15,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class RegisterSerializer(serializers.ModelSerializer):
-    """Serializer for user registration."""
+    #Serializer for user registration.
     password = serializers.CharField(write_only=True, min_length=6)
     password2 = serializers.CharField(write_only=True, min_length=6)
 
